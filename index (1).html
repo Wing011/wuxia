@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武俠實用生存指南 — 金庸教你的職場、戀愛與內耗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <span class="brand">武俠實用生存指南</span>
+  <nav>
+    <a href="#cards">實用錦囊</a>
+    <a href="#quiz">角色測驗</a>
+  </nav>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-ink" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">金庸的招式，拆解你的現代生活</p>
+    <h1>別再只看短劇了，<br>金庸早就寫透了<br>現代人的職場、戀愛與內耗。</h1>
+    <div class="hero-actions">
+      <a href="#quiz" class="btn btn-solid">開始測驗</a>
+      <a href="#cards" class="btn btn-outline">看實用錦囊</a>
+    </div>
+  </div>
+  <div class="hero-seal" aria-hidden="true">武俠</div>
+</section>
+
+<!-- ===== 實用錦囊 ===== -->
+<section class="cards-section" id="cards">
+  <div class="section-head">
+    <h2>實用錦囊</h2>
+    <p>每一張都是一個現代痛點，點下去看金庸角色的解法。</p>
+  </div>
+
+  <div class="daily-picks">
+    <div class="daily-head">
+      <span class="daily-badge">今日精選</span>
+      <span class="daily-date" id="dailyDate"></span>
+    </div>
+    <div class="card-grid daily-grid" id="dailyGrid"></div>
+  </div>
+
+  <div class="section-head section-head-sub">
+    <h3>瀏覽全部 60 則錦囊</h3>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="work">職場生存</button>
+    <button class="filter-btn" data-filter="love">戀愛避坑</button>
+    <button class="filter-btn" data-filter="stress">抗壓轉念</button>
+  </div>
+
+  <div class="card-grid">
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">主管需求每天都在變，你改到懷疑人生。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">黃蓉的解法</span>
+          <p class="card-answer">規則是死的，腦子是活的。先搞懂對方真正想解決的問題，再找一條路繞過去，別跟制度硬碰硬。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">同事表面稱兄道弟，背地裡捅你一刀。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">韋小寶的解法</span>
+          <p class="card-answer">見人說人話是生存技巧，但心裡要留一條底線，誰是真心待你的，你自己要有數。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">做到流汗，還是被嫌到流口水。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">郭靖的解法</span>
+          <p class="card-answer">笨功夫是別人偷不走的底氣，紮實做好每一步，時間會替你說話。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">升遷總是輪不到你。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">洪七公的解法</span>
+          <p class="card-answer">先問自己功夫是不是真的到位，再論公不公平，耿直也要有本事撐腰。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">跟主管意見不合，但不敢開口反駁。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">喬峰的解法</span>
+          <p class="card-answer">該講清楚的事實要講，悶不吭聲久了，別人只會以為你沒意見。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">公司畫的大餅，你竟然開始相信了。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">歐陽鋒的解法</span>
+          <p class="card-answer">別讓一個念頭困住自己走火入魔，認清眼前的現實比追逐幻影重要。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">加班變成日常，卻沒人說一句謝謝。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">謝遜的解法</span>
+          <p class="card-answer">放下對認可的執念，先問自己做這件事值不值得，而不是等別人給分數。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">明明是你的點子，功勞卻被別人搶走。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">黃藥師的解法</span>
+          <p class="card-answer">特立獨行做好自己該做的事，不必為了一時長短跟人爭論不休。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">空降主管打破團隊原本的默契。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">虛竹的解法</span>
+          <p class="card-answer">先穩住自己，隨遇而安，慢慢也能在新局裡找到自己的位置。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">提案總在會議上被打槍。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">王語嫣的解法</span>
+          <p class="card-answer">懂理論不等於會做事，提案要接地氣，紙上談兵贏不了實戰。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">要不要跳槽，猶豫了半年還沒決定。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">張無忌的解法</span>
+          <p class="card-answer">別被人情和猶豫綁住，想清楚自己真正要的，時間不等人。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">主管的鍋，莫名其妙要你來背。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">喬峰的解法</span>
+          <p class="card-answer">扛責任不代表要吞下不是自己的錯，事實該講清楚還是得講。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">能力普通的人，位置卻比你高。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">郭靖的解法</span>
+          <p class="card-answer">別盯著別人的位置眼紅，顧好自己的功夫，路是自己走出來的。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">辦公室政治逼你選邊站。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">韋小寶的解法</span>
+          <p class="card-answer">圓滑是為了活下去，但要留一條屬於自己的底線，不是誰都能收買。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">面試總在最後關頭被刷掉。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">洪七公的解法</span>
+          <p class="card-answer">耿直不等於白目，誠實也要講方法，把自己的好好好地說出來。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">突然被資遣，措手不及。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">謝遜的解法</span>
+          <p class="card-answer">怨懟留太久只會傷自己，放下才能看見下一條路。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">升職之後反而更孤單。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">黃藥師的解法</span>
+          <p class="card-answer">特立獨行是要付出代價的，但那不是懲罰，是你選的路。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">老闆畫的大餅，看不到兌現的一天。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">歐陽鋒的解法</span>
+          <p class="card-answer">別被一個執念困住太久，該放手時就放手，別陪上更多時間。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">新人不服資深的安排。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">洪七公的解法</span>
+          <p class="card-answer">耐心教，但別縱容沒大沒小，該立的規矩還是要立。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="work">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">職場生存</span>
+          <p class="card-pain">工作現實跟理想落差太大。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">段譽的解法</span>
+          <p class="card-answer">溫柔隨和不等於照單全收，該拒絕的事，還是要說不。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">「你很好，但我們不適合」已讀不回三天了。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">楊過的解法</span>
+          <p class="card-answer">認定了就別回頭問值不值得，但對方已經給答案，別再自己加戲。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">交往久了變成室友，連吵架都懶得吵。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">小龍女的解法</span>
+          <p class="card-answer">情緒穩定不是沒感覺，是懂得劃清界線，各自留一塊自己的空間。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">遠距離戀愛，感情好像慢慢變淡。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">任盈盈的解法</span>
+          <p class="card-answer">深情不是天天黏著，是記得對方真正需要的是什麼。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">曖昧遲遲不明朗，不敢戳破。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">趙敏的解法</span>
+          <p class="card-answer">敢愛就該主動出擊，別讓猜測跟等待拖垮自己。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">分手後走不出來，每天都在重播回憶。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">謝遜的解法</span>
+          <p class="card-answer">放下執念才能重新開始，回憶留著就好，別活在裡面。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">遇到控制慾很強的對象。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">公孫止的解法</span>
+          <p class="card-answer">愛不是把對方關起來，真正的在乎是給彼此呼吸的空間。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">一直愛上同一種讓人心碎的類型。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">李莫愁的解法</span>
+          <p class="card-answer">愛恨偏執只會讓自己傷更重，先學會放過自己。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">暗戀多年，始終不敢開口。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">楊過的解法</span>
+          <p class="card-answer">真性情才是你最不後悔的地方，講出來，至少不留遺憾。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">對方已讀不回，你每五分鐘看一次手機。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">小龍女的解法</span>
+          <p class="card-answer">情緒穩定是你能給自己最好的禮物，別讓手機決定你的心情。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">對方劈腿了，你還在幫他找理由。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">阿紫的解法</span>
+          <p class="card-answer">偏執的占有換不來真心，看清楚事實，比委屈自己重要。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">結婚之後慢慢失去自己的生活。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">任盈盈的解法</span>
+          <p class="card-answer">深情值得，但也要留一點時間和空間給自己。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">遠距離讓你開始胡思亂想、疑神疑鬼。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">趙敏的解法</span>
+          <p class="card-answer">敢愛敢做，有疑問就直接問清楚，猜測只會越想越糟。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">分手後在朋友圈裝沒事，其實很難受。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">令狐沖的解法</span>
+          <p class="card-answer">放得下才算真正拿得起過，不用急著假裝灑脫。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">在感情裡總是犧牲到委屈自己。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">阿朱的解法</span>
+          <p class="card-answer">付出要有底線，不是把自己消耗殆盡才叫深情。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">跟前任還藕斷絲連，劃不清界線。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">小龍女的解法</span>
+          <p class="card-answer">過去的留在過去，劃清界線不是無情，是對新關係負責。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">害怕承諾，遲遲不敢進入一段關係。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">張無忌的解法</span>
+          <p class="card-answer">猶豫不決有時不是保護自己，而是在逃避面對。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">每次吵架都用冷戰處理。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">喬峰的解法</span>
+          <p class="card-answer">事實該攤開來講，冷戰解決不了問題，只會累積更多誤會。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">愛上不愛你的人，還拼命討好對方。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">程靈素的解法</span>
+          <p class="card-answer">深情但不必卑微，聰明地愛，比用力地愛更長久。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">總覺得自己配不上喜歡的人。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">郭靖的解法</span>
+          <p class="card-answer">樸實不是缺點，是另一種魅力，你值得被認真對待。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="love">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">戀愛避坑</span>
+          <p class="card-pain">分手後封鎖對方，卻又忍不住偷看。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">謝遜的解法</span>
+          <p class="card-answer">真正的放下，是不再回頭確認，給自己一點時間就好。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">一次失誤被全組記住，每天都在重播尷尬畫面。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">令狐沖的解法</span>
+          <p class="card-answer">別人記不記得是別人的事，反覆重播只是在懲罰自己。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">扛了整個團隊的鍋，還要笑著說沒關係。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">喬峰的解法</span>
+          <p class="card-answer">扛責任不等於悶不吭聲，該講清楚的事實還是要講。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">完美主義逼得自己喘不過氣。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">黃蓉的解法</span>
+          <p class="card-answer">聰明是拿來解決問題的，不是拿來苛求自己的。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">一次失敗，就否定了全部的努力。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">郭靖的解法</span>
+          <p class="card-answer">笨功夫累積出來的實力，不會因為一次失誤就歸零。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">被誤解、被討厭，心裡很不是滋味。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">周伯通的解法</span>
+          <p class="card-answer">苦中也要作樂，日子還是得過得有意思一點。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">過度在意別人的眼光，活得很累。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">黃藥師的解法</span>
+          <p class="card-answer">特立獨行需要底氣，但那份底氣是你自己給自己的。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">情緒快要崩潰，卻不敢讓任何人看見。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">小龍女的解法</span>
+          <p class="card-answer">穩定不是壓抑，是找到屬於自己的節奏慢慢調整。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">忍不住跟別人比較，越比越焦慮。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">洪七公的解法</span>
+          <p class="card-answer">愛憎分明也包括對自己誠實，先看見自己的好。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">對過去的錯誤耿耿於懷，放不下。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">謝遜的解法</span>
+          <p class="card-answer">放下仇恨，才能看見眼前真正重要的事。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">覺得自己一無是處，什麼都做不好。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">虛竹的解法</span>
+          <p class="card-answer">意外的機運也是實力的一部分，別小看自己累積的東西。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">壓力大到睡不著覺。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">任盈盈的解法</span>
+          <p class="card-answer">隱忍久了要找地方釋放，不是什麼都自己一個人扛。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">害怕犯錯，乾脆什麼都不敢做。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">張無忌的解法</span>
+          <p class="card-answer">猶豫久了，機會也會跟著一起溜走。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">被親近的人誤解，覺得很委屈。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">阿朱的解法</span>
+          <p class="card-answer">解釋不是示弱，是對這段關係負責任的表現。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">一直活在別人的期待裡，忘了自己要什麼。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">楊過的解法</span>
+          <p class="card-answer">認定自己真正要的，就別回頭問值不值得。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">走不出失敗的陰影，一直往壞處想。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">喬峰的解法</span>
+          <p class="card-answer">扛過去的人，才看得到後面的風景。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">容易被別人的情緒牽著走。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">段譽的解法</span>
+          <p class="card-answer">溫柔是優點，但也要懂得拒絕被情緒勒索。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">拚命努力，卻換不到應有的肯定。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">程靈素的解法</span>
+          <p class="card-answer">聰明地努力，有時候比拚命努力更重要。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">害怕被取代，焦慮得靜不下心。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">洪七公的解法</span>
+          <p class="card-answer">顧好自己的功夫，比一直盯著別人有用得多。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">覺得自己永遠不夠好，不停跟人比較。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">郭靖的解法</span>
+          <p class="card-answer">扎實走好每一步，比羨慕別人的天分更實際。</p>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-category="stress">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="card-tag">抗壓轉念</span>
+          <p class="card-pain">陷入反覆內耗，怎麼都走不出來。</p>
+          <span class="card-hint">點一下看解法</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-tag">令狐沖的解法</span>
+          <p class="card-answer">喝杯酒，翻篇，明天還有明天該練的招式。</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== 角色測驗 ===== -->
+<section class="quiz-section" id="quiz">
+  <div class="section-head">
+    <h2>你是哪位金庸角色？</h2>
+    <p>九題現代情境，從金庸十五部小說的主要角色裡，測出最像你的那一個。<br>題目每天都會換一套，明天再測可能不一樣。</p>
+  </div>
+
+  <div class="quiz-box">
+
+    <div class="quiz-progress"><span data-progress>1</span> / 9</div>
+
+    <div id="quizQuestions"></div>
+
+        <div class="quiz-result" data-result="chenjialuo" hidden>
+      <span class="result-tag">你的角色是 · 書劍恩仇錄</span>
+      <h3>陳家洛</h3>
+      <p class="result-desc">你習慣先看全局，寧可委屈自己也想找出兩全其美的辦法。這份顧全大局的體貼難能可貴，但有時候，當機立斷比面面俱到更重要。</p>
+      <p class="result-quote">「謀定而後動值得敬佩，但別讓猶豫成了你最大的敵人。」</p>
+    </div>
+    <div class="quiz-result" data-result="hufei" hidden>
+      <span class="result-tag">你的角色是 · 飛狐外傳．雪山飛狐</span>
+      <h3>胡斐</h3>
+      <p class="result-desc">你重情重義，看到不公不會轉頭就走，該出手時絕不猶豫。這份俠氣讓人信賴，但也提醒自己，不是每一場仗都非打不可。</p>
+      <p class="result-quote">「路見不平是本事，也要懂得留力氣給真正重要的那一仗。」</p>
+    </div>
+    <div class="quiz-result" data-result="diyun" hidden>
+      <span class="result-tag">你的角色是 · 連城訣</span>
+      <h3>狄雲</h3>
+      <p class="result-desc">你老實、重承諾，就算吃過虧也沒讓自己變得世故狡猾。這份純良很珍貴，但也要學著分辨，誰才值得你這樣的付出。</p>
+      <p class="result-quote">「吃過的虧不會白吃，但別讓它磨掉你原本的善良。」</p>
+    </div>
+    <div class="quiz-result" data-result="qiaofeng" hidden>
+      <span class="result-tag">你的角色是 · 天龍八部</span>
+      <h3>喬峰</h3>
+      <p class="result-desc">你扛責任從不含糊，講義氣、重承諾，是別人心裡最靠得住的那一個。只是也要記得，不是所有重量都該你一個人扛。</p>
+      <p class="result-quote">「扛得起事，也要記得給自己留一條喘息的路。」</p>
+    </div>
+    <div class="quiz-result" data-result="duanyu" hidden>
+      <span class="result-tag">你的角色是 · 天龍八部</span>
+      <h3>段譽</h3>
+      <p class="result-desc">你溫和、博學，對人總是心軟，捨不得讓誰難過。這份溫柔是你的魅力，但別忘了，有時候拒絕也是一種溫柔。</p>
+      <p class="result-quote">「心軟是你的溫柔，但底線也該留一條給自己。」</p>
+    </div>
+    <div class="quiz-result" data-result="xuzhu" hidden>
+      <span class="result-tag">你的角色是 · 天龍八部</span>
+      <h3>虛竹</h3>
+      <p class="result-desc">你老實憨厚，不擅長算計，日子卻總能峰迴路轉。別小看這份隨遇而安，它其實是你最強的韌性。</p>
+      <p class="result-quote">「運氣眷顧準備好的人，你的老實，從來不是弱點。」</p>
+    </div>
+    <div class="quiz-result" data-result="guojing" hidden>
+      <span class="result-tag">你的角色是 · 射鵰英雄傳</span>
+      <h3>郭靖</h3>
+      <p class="result-desc">你不是反應最快的那個，但你肯下笨功夫，一步一步紮紮實實地走。這種看似遲緩的堅持，往往走得比誰都遠。</p>
+      <p class="result-quote">「拙，也是一種本事——你肯下的笨功夫，是別人偷不走的底氣。」</p>
+    </div>
+    <div class="quiz-result" data-result="liwenxiu" hidden>
+      <span class="result-tag">你的角色是 · 白馬嘯西風</span>
+      <h3>李文秀</h3>
+      <p class="result-desc">你內斂、深情，習慣把心事都放在心底。這份堅忍讓你顯得獨立，但偶爾也該讓在乎你的人，看見你真正的感受。</p>
+      <p class="result-quote">「沉默不是不在乎，但有些話，還是該說給聽得懂的人聽。」</p>
+    </div>
+    <div class="quiz-result" data-result="weixiaobao" hidden>
+      <span class="result-tag">你的角色是 · 鹿鼎記</span>
+      <h3>韋小寶</h3>
+      <p class="result-desc">你機靈圓滑，八面玲瓏，走到哪都能自在生存。這是你的生存智慧，但記得，真心換真心的交情，才是你真正該守住的。</p>
+      <p class="result-quote">「見人說人話是本事，但心裡那條底線，千萬別賣了。」</p>
+    </div>
+    <div class="quiz-result" data-result="lingfuchong" hidden>
+      <span class="result-tag">你的角色是 · 笑傲江湖</span>
+      <h3>令狐沖</h3>
+      <p class="result-desc">你灑脫不羈，不喜歡被框架綁住，放得下是你最大的武器。只是偶爾也該為真正在乎的事，認真較勁一次。</p>
+      <p class="result-quote">「放得下的，才算真正拿得起過。」</p>
+    </div>
+    <div class="quiz-result" data-result="yangguo" hidden>
+      <span class="result-tag">你的角色是 · 神鵰俠侶</span>
+      <h3>楊過</h3>
+      <p class="result-desc">你敢愛敢恨，認定的事絕不含糊，特立獨行是你的招牌。這樣的真性情會讓你吃點虧，但也是你最不後悔的地方。</p>
+      <p class="result-quote">「認定了，就別回頭問值不值得。」</p>
+    </div>
+    <div class="quiz-result" data-result="shipotian" hidden>
+      <span class="result-tag">你的角色是 · 俠客行</span>
+      <h3>石破天</h3>
+      <p class="result-desc">你單純善良，不計較身份地位，憑著一股憨直走到今天。這份不世故，反而讓人卸下心防，是你最大的優勢。</p>
+      <p class="result-quote">「不懂得算計，有時候才是看得最清楚的人。」</p>
+    </div>
+    <div class="quiz-result" data-result="zhangwuji" hidden>
+      <span class="result-tag">你的角色是 · 倚天屠龍記</span>
+      <h3>張無忌</h3>
+      <p class="result-desc">你心軟念舊，包容每一個傷害過你的人。這份寬厚是你的溫柔，但也要練習，在該為自己做主的時候，別再猶豫。</p>
+      <p class="result-quote">「心軟不是錯，但你也值得被自己放在第一順位。」</p>
+    </div>
+    <div class="quiz-result" data-result="yuanchengzhi" hidden>
+      <span class="result-tag">你的角色是 · 碧血劍</span>
+      <h3>袁承志</h3>
+      <p class="result-desc">你沉穩內斂，正直自持，肩上總扛著一份不輕易說出口的使命感。這份穩重讓人安心，但也別忘了，偶爾也該卸下重擔休息一下。</p>
+      <p class="result-quote">「堅持該堅持的，但你的肩膀，不必永遠是硬的。」</p>
+    </div>
+    <div class="quiz-result" data-result="aqing" hidden>
+      <span class="result-tag">你的角色是 · 越女劍</span>
+      <h3>阿青</h3>
+      <p class="result-desc">你專注、純粹，一旦認定一件事，就能心無旁騖地做到極致。不擅交際不是缺點，那是你把力氣都留給真正重要的事。</p>
+      <p class="result-quote">「把一件事做到極致，勝過把力氣分給一百件小事。」</p>
+    </div>
+
+    <button class="btn btn-outline quiz-restart" hidden>重新測驗</button>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>武俠實用生存指南 — 用金庸的招式，過好你的現代生活。</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
