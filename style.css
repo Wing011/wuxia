@@ -64,7 +64,7 @@ a{color:inherit; text-decoration:none;}
 }
 .hero-actions{display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;}
 
-/* ===== 武俠掌櫃練功動畫舞台 ===== */
+/* ===== 武俠掌櫃練功動畫舞台（方法二：身體＋右手竹杖關節拆分） ===== */
 .master-stage{
   position:relative;
   width:380px;
@@ -84,18 +84,35 @@ a{color:inherit; text-decoration:none;}
   justify-content:center;
   transform-origin:50% 85%;
   animation:
-    staffPractice 1.15s cubic-bezier(.36,.07,.19,.97) 0.3s 3,
     idleBreathe 3.2s ease-in-out 4.5s infinite;
 }
 .master-stage:hover .master-avatar-wrap{
   filter:drop-shadow(0 8px 16px rgba(200,62,55,.15));
 }
-.master-avatar{
+.master-hero-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  user-select:none;
+}
+.master-body,
+.master-arm{
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   object-fit:contain;
   mix-blend-mode:multiply;
+  pointer-events:none;
   user-select:none;
+}
+.master-body{
+  animation: masterBodyBob 1.15s ease-in-out 0.3s 3 forwards;
+}
+.master-arm{
+  /* 肩關節精準支點 (232/530 = 43.77%, 336/706 = 47.59%)，同步對應一招、二招、三招 0.3s 啟動、每招 1.15s */
+  transform-origin: 43.77% 47.59%;
+  animation: masterArmSwing 1.15s cubic-bezier(.36,.07,.19,.97) 0.3s 3 forwards;
 }
 
 /* 右上角計數器：一招、二招、三招 */
@@ -203,13 +220,18 @@ a{color:inherit; text-decoration:none;}
     pillFloat 3.6s ease-in-out infinite 5.6s;
 }
 
-/* 強化版揮棒出招關鍵影格：蓄力抬起 -> 猛力前劈 -> 收勢 */
-@keyframes staffPractice{
-  0%   { transform:translate(0, 0) rotate(0deg) scale(1); }
-  30%  { transform:translate(10px, -18px) rotate(13deg) scale(1.04); }
-  58%  { transform:translate(-18px, 6px) rotate(-15deg) scale(1.02); }
-  80%  { transform:translate(-6px, 0) rotate(-4deg) scale(1); }
-  100% { transform:translate(0, 0) rotate(0deg) scale(1); }
+/* 真實肩關節揮棒出招關鍵影格：向後蓄力抬棒 -> 猛力向前下劈 -> 擊打回彈 -> 收勢 */
+@keyframes masterArmSwing{
+  0%   { transform:rotate(0deg); }
+  28%  { transform:rotate(-32deg); }
+  52%  { transform:rotate(34deg); }
+  70%  { transform:rotate(22deg); }
+  100% { transform:rotate(0deg); }
+}
+@keyframes masterBodyBob{
+  0%, 100% { transform:translateY(0); }
+  28%      { transform:translateY(-4px); }
+  52%      { transform:translateY(4px); }
 }
 @keyframes idleBreathe{
   0%, 100% { transform:translateY(0); }
