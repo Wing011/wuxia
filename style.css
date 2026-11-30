@@ -107,6 +107,9 @@ a{color:inherit; text-decoration:none;}
   user-select:none;
 }
 .master-body{
+  /* 精準裁除底圖右側（畫面右側）原本持竹杖的區域，確保揮棒時不會出現第一張靜止竹杖的殘影 */
+  clip-path: polygon(0% 0%, 62% 0%, 54% 40%, 58% 66%, 64% 100%, 0% 100%);
+  -webkit-clip-path: polygon(0% 0%, 62% 0%, 54% 40%, 58% 66%, 64% 100%, 0% 100%);
   animation: masterBodyBob 1.15s ease-in-out 0.3s 3 forwards;
 }
 .master-arm{
@@ -146,7 +149,7 @@ a{color:inherit; text-decoration:none;}
 .move-2{ animation: countPop 1.15s ease forwards 1.45s; }
 .move-3{ animation: countPop 1.15s ease forwards 2.6s; }
 
-/* 第4秒彈出對話氣泡（已下移避免被裁切，且不壓到頭飾） */
+/* 第4秒彈出對話氣泡 */
 .master-bubble{
   position:absolute;
   top:10px;
@@ -178,7 +181,7 @@ a{color:inherit; text-decoration:none;}
   border-color:var(--ink) transparent transparent;
 }
 
-/* 第5秒後三大漂浮標籤（微調座標完全避開氣泡與人物） */
+/* 第5秒後三大漂浮標籤 */
 .float-pill{
   position:absolute;
   padding:8px 16px;
