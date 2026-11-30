@@ -80,7 +80,6 @@ a{color:inherit; text-decoration:none;}
   display:flex;
   align-items:center;
   justify-content:center;
-  /* 0~4秒揮杖練功三次，5秒後轉為輕柔呼吸定格 */
   animation:
     staffPractice 1.2s ease-in-out 0.3s 3,
     idleBreathe 3.2s ease-in-out 4.5s infinite;
@@ -89,7 +88,6 @@ a{color:inherit; text-decoration:none;}
   width:100%;
   height:100%;
   object-fit:contain;
-  /* 讓圖片米白底色無縫融入宣紙背景 */
   mix-blend-mode:multiply;
   user-select:none;
 }
@@ -235,6 +233,7 @@ a{color:inherit; text-decoration:none;}
   .pill-1{left:0;}
   .pill-2{right:0;}
 }
+
 /* ===== Buttons ===== */
 .btn{
   display:inline-block; padding:13px 30px; font-size:15px; font-weight:600;
