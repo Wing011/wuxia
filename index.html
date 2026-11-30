@@ -16,6 +16,7 @@
   <nav>
     <a href="#cards">實用錦囊</a>
     <a href="#quiz">角色測驗</a>
+    <a href="#columns">江湖專欄</a>
   </nav>
 </header>
 
@@ -48,6 +49,9 @@
     <div class="card-grid daily-grid" id="dailyGrid"></div>
   </div>
 
+  <!-- 以下「全部錦囊」區塊保留在頁面中但不顯示，僅作為「今日精選」抽取卡片內容的資料來源 -->
+  <div class="all-cards-hidden">
+
   <div class="section-head section-head-sub">
     <h3>瀏覽全部 60 則錦囊</h3>
   </div>
@@ -58,7 +62,7 @@
     <button class="filter-btn" data-filter="stress">抗壓轉念</button>
   </div>
 
-  <div class="card-grid">
+  <div class="card-grid" id="allCardsGrid">
     <article class="card" data-category="work">
       <div class="card-inner">
         <div class="card-face card-front">
@@ -841,6 +845,8 @@
     </article>
 
   </div>
+
+  </div><!-- /.all-cards-hidden -->
 </section>
 
 <!-- ===== 角色測驗 ===== -->
@@ -852,7 +858,7 @@
 
   <div class="quiz-box">
 
-    <div class="quiz-progress"><span data-progress>1</span> / 9</div>
+    <div class="quiz-progress"><span data-progress>1</span> / <span data-total>9</span></div>
 
     <div id="quizQuestions"></div>
 
@@ -948,6 +954,32 @@
     </div>
 
     <button class="btn btn-outline quiz-restart" hidden>重新測驗</button>
+  </div>
+</section>
+
+<!-- ===== 江湖專欄 ===== -->
+<section class="columns-section" id="columns">
+  <div class="section-head">
+    <h2>江湖專欄</h2>
+    <p>聊聊武俠世界的核心命題，也聊聊若是武俠人物活在現在，他們會怎麼做。</p>
+  </div>
+
+  <div class="column-list">
+
+    <article class="column-item">
+      <p class="column-meta">2026.11.29</p>
+      <h3 class="column-title"><a href="columns/yi-and-jianghu.html">金庸筆下的「義」：是江湖的交易，還是人性的選擇？</a></h3>
+      <p class="column-excerpt">從郭靖到韋小寶，每個人嘴裡都在講「義氣」，但他們講的其實是不同的東西。這篇文章想拆開來看，義到底是一種信仰，還是一種生存策略。</p>
+      <a class="column-link" href="columns/yi-and-jianghu.html">閱讀全文 →</a>
+    </article>
+
+    <article class="column-item">
+      <p class="column-meta">2026.11.29</p>
+      <h3 class="column-title"><a href="columns/social-media-and-linghu-chong.html">社群媒體比較焦慮症，令狐沖會怎麼處理？</a></h3>
+      <p class="column-excerpt">每天滑開限時動態，就忍不住跟別人比較——如果令狐沖活在這個時代，他會怎麼看待這種焦慮？這篇從他的灑脫哲學出發，聊聊現代人的比較病。</p>
+      <a class="column-link" href="columns/social-media-and-linghu-chong.html">閱讀全文 →</a>
+    </article>
+
   </div>
 </section>
 

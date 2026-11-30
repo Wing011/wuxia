@@ -83,6 +83,23 @@ section{padding:90px 6vw;}
 
 /* ===== Cards ===== */
 .cards-section{border-top:1px solid var(--line);}
+
+/* 「全部錦囊」區塊保留在 DOM 中供今日精選抽取資料，但不顯示出來 */
+.all-cards-hidden{display:none;}
+
+.daily-picks{max-width:1080px; margin:0 auto 60px;}
+.daily-head{
+  display:flex; align-items:baseline; gap:14px; margin-bottom:22px;
+}
+.daily-badge{
+  background:var(--red); color:var(--paper); font-size:13px; font-weight:700;
+  padding:5px 14px; border-radius:999px; letter-spacing:.04em;
+}
+.daily-date{font-size:13px; color:var(--ink-soft);}
+
+.section-head-sub{margin:0 auto 28px; text-align:center;}
+.section-head-sub h3{font-size:18px; font-weight:700; color:var(--ink-soft);}
+
 .filters{
   display:flex; justify-content:center; gap:10px; margin-bottom:44px; flex-wrap:wrap;
 }
@@ -144,6 +161,37 @@ section{padding:90px 6vw;}
 .result-desc{font-size:15.5px; color:var(--ink-soft); margin-bottom:20px;}
 .result-quote{font-size:17px; font-weight:600; font-family:'Noto Serif TC', serif; margin-bottom:30px;}
 .quiz-restart{margin-top:4px;}
+
+/* ===== 江湖專欄：首頁清單 ===== */
+.columns-section{border-top:1px solid var(--line);}
+.column-list{max-width:720px; margin:0 auto; display:flex; flex-direction:column;}
+.column-item{padding:32px 0; border-top:1px solid var(--line);}
+.column-item:first-child{border-top:none;}
+.column-meta{font-size:13px; color:var(--ink-soft); margin-bottom:8px;}
+.column-title{font-size:21px; font-weight:700; margin-bottom:12px; line-height:1.5;}
+.column-title a{color:var(--ink);}
+.column-title a:hover{color:var(--red);}
+.column-excerpt{font-size:15px; color:var(--ink-soft); margin-bottom:14px;}
+.column-link{font-size:14px; font-weight:600; color:var(--red);}
+.column-link:hover{text-decoration:underline;}
+
+/* ===== 江湖專欄：文章內頁 ===== */
+.article-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:24px 6vw; border-bottom:1px solid var(--line);
+}
+.article-back{font-size:14px; color:var(--ink-soft);}
+.article-back:hover{color:var(--red);}
+.article-wrap{max-width:680px; margin:0 auto; padding:70px 6vw 100px;}
+.article-meta{font-size:13px; color:var(--ink-soft); margin-bottom:18px;}
+.article-title{font-size:clamp(26px,4vw,36px); font-weight:700; line-height:1.5; margin-bottom:40px;}
+.article-body p{font-size:17px; color:#2B2A26; margin-bottom:22px;}
+.article-body h2{font-size:21px; font-weight:700; margin:40px 0 16px;}
+.article-body blockquote{
+  border-left:3px solid var(--red); margin:28px 0; padding:4px 0 4px 22px;
+  font-size:17px; color:var(--ink-soft); font-style:normal;
+}
+.article-footer-nav{margin-top:50px; padding-top:30px; border-top:1px solid var(--line);}
 
 /* ===== Footer ===== */
 .site-footer{
