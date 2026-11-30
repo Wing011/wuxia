@@ -192,3 +192,17 @@ renderQuiz();
 if (restartBtn) {
   restartBtn.addEventListener('click', resetQuiz);
 }
+
+
+// ===== 點擊武俠掌櫃重播揮棒招式 =====
+(function setupMasterReplay() {
+  var stage = document.querySelector('.master-stage');
+  if (!stage) return;
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('.float-pill')) return;
+    var clone = stage.cloneNode(true);
+    stage.parentNode.replaceChild(clone, stage);
+    stage = clone;
+    setupMasterReplay();
+  });
+})();
