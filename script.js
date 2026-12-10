@@ -299,11 +299,13 @@ if (restartBtn) {
 }
 
 
-// ===== 武俠掌櫃多招式互動系統（方案一：CSS 狀態切換＋特效＋台詞連動） =====
+// ===== 武俠掌櫃 60fps 物理節奏多招式引擎（方案一升級版：預備蓄力→爆發→慣性回彈→無縫呼吸） =====
 (function setupMasterMoves() {
   var stage = document.getElementById('masterInteractiveStage');
   if (!stage) return;
 
+  var bodyEl = stage.querySelector('.master-body');
+  var armEl = stage.querySelector('.master-arm');
   var badgeEl = document.getElementById('moveBadge');
   var bubbleEl = document.getElementById('masterBubble');
   var moveBtns = stage.querySelectorAll('.move-btn');
@@ -314,35 +316,64 @@ if (restartBtn) {
       className: 'move-slash',
       badge: '力劈華山',
       bubble: '棒打雙犬！先抓重點，別跟制度硬碰硬。',
-      duration: 980
+      duration: 0.94
     },
     {
       id: 'spin',
       className: 'move-spin',
       badge: '撥狗朝天',
       bubble: '以柔克剛！職場太極，化險為夷。',
-      duration: 1120
+      duration: 1.16
     },
     {
       id: 'jump',
       className: 'move-jump',
       badge: '飛龍在天',
       bubble: '跳出框框！站高一點，格局自然打開。',
-      duration: 1180
+      duration: 1.16
     },
     {
       id: 'charge',
       className: 'move-charge',
       badge: '乾坤聚氣',
       bubble: '內力已滿！穩住心神，不內耗才是真高手。',
-      duration: 1220
+      duration: 1.24
     }
   ];
 
   var ALL_MOVE_CLASSES = MOVES.map(function (m) { return m.className; });
   var currentIndex = -1;
-  var idleTimer = null;
+  var activeMove = null;
+  var moveElapsed = 0;
   var introTimers = [];
+  var lastFrame = performance.now();
+  var mouseTiltX = 0;
+  var mouseTiltY = 0;
+
+  // 目前狀態（所有數值經由指數阻尼平滑插值，切招或收招絕不卡頓跳幀）
+  var cur = {
+    bx: 0, by: 0, bRot: 0, bSx: 1, bSy: 1,
+    ax: 0, ay: 0, aRot: 0,
+    glow: 0
+  };
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  // 多段關鍵影格平滑取樣器
+  function sampleTrack(p, keys) {
+    if (p <= keys[0][0]) return keys[0][1];
+    for (var i = 0; i < keys.length - 1; i++) {
+      var k0 = keys[i], k1 = keys[i + 1];
+      if (p <= k1[0]) {
+        var seg = clamp01((p - k0[0]) / (k1[0] - k0[0]));
+        return lerp(k0[1], k1[1], easeInOutCubic(seg));
+      }
+    }
+    return keys[keys.length - 1][1];
+  }
 
   function clearIntroTimers() {
     introTimers.forEach(function (t) { clearTimeout(t); });
@@ -363,19 +394,151 @@ if (restartBtn) {
     });
   }
 
+  function computeTargetPose(nowSec) {
+    // 待機自然呼吸 + 竹杖相位延遲（Secondary Motion）+ 滑鼠微視差
+    var breathe = Math.sin(nowSec * 2.1);
+    var armLag = Math.sin(nowSec * 2.1 - 0.55);
+    var target = {
+      bx: mouseTiltX * 3.5,
+      by: breathe * -4.2 + mouseTiltY * 2.0,
+      bRot: breathe * 0.9 + mouseTiltX * 2.2,
+      bSx: 1 - breathe * 0.008,
+      bSy: 1 + breathe * 0.012,
+      ax: mouseTiltX * 4.5,
+      ay: armLag * -4.2 + mouseTiltY * 2.0,
+      aRot: armLag * 2.8 + mouseTiltX * 3.2,
+      glow: 0,
+      spinMode: false
+    };
+
+    if (!activeMove) return target;
+
+    var p = clamp01(moveElapsed / activeMove.duration);
+    var id = activeMove.id;
+
+    if (id === 'slash') {
+      // 蓄力後仰 -> 爆發下劈 -> 過衝回彈 -> 柔順收勢
+      target.bx   = sampleTrack(p, [[0,0],[0.26,5],[0.48,-8],[0.68,-3],[1,0]]);
+      target.by   = sampleTrack(p, [[0,0],[0.26,-7],[0.48,7],[0.66,2],[1,0]]);
+      target.bRot = sampleTrack(p, [[0,0],[0.26,4.5],[0.48,-5.5],[0.7,-1.5],[1,0]]);
+      target.bSx  = sampleTrack(p, [[0,1],[0.26,0.97],[0.48,1.04],[0.7,0.99],[1,1]]);
+      target.bSy  = sampleTrack(p, [[0,1],[0.26,1.03],[0.48,0.96],[0.7,1.01],[1,1]]);
+      target.ax   = target.bx;
+      target.ay   = target.by;
+      target.aRot = sampleTrack(p, [[0,0],[0.26,-42],[0.48,40],[0.64,26],[0.82,6],[1,0]]);
+    } else if (id === 'spin') {
+      // 沉腰蓄勢 -> 微躍迴旋 720° -> 緩衝收勢
+      target.spinMode = true;
+      target.bx   = sampleTrack(p, [[0,0],[0.2,3],[0.55,-3],[1,0]]);
+      target.by   = sampleTrack(p, [[0,0],[0.18,7],[0.52,-11],[0.82,4],[1,0]]);
+      target.bRot = sampleTrack(p, [[0,0],[0.18,3],[0.52,-4],[0.82,2],[1,0]]);
+      target.bSx  = sampleTrack(p, [[0,1],[0.18,1.04],[0.52,0.97],[0.82,1.03],[1,1]]);
+      target.bSy  = sampleTrack(p, [[0,1],[0.18,0.95],[0.52,1.04],[0.82,0.97],[1,1]]);
+      target.ax   = target.bx;
+      target.ay   = target.by;
+      // 前 15% 小幅蓄力，接著流暢 720° 旋轉
+      if (p < 0.15) {
+        target.aRot = lerp(0, -24, easeOutCubic(p / 0.15));
+      } else {
+        target.aRot = lerp(-24, 720, easeInOutCubic((p - 0.15) / 0.85));
+      }
+    } else if (id === 'jump') {
+      // 深蹲壓縮 -> 騰空伸展高舉 -> 加速下劈落地 -> 落地彈性緩衝
+      target.bx   = sampleTrack(p, [[0,0],[0.18,2],[0.48,-4],[0.68,-6],[1,0]]);
+      target.by   = sampleTrack(p, [[0,0],[0.18,10],[0.45,-46],[0.66,8],[0.8,-4],[1,0]]);
+      target.bRot = sampleTrack(p, [[0,0],[0.18,3],[0.45,-4],[0.66,-5],[0.82,1],[1,0]]);
+      target.bSx  = sampleTrack(p, [[0,1],[0.18,1.08],[0.45,0.94],[0.66,1.09],[0.82,0.98],[1,1]]);
+      target.bSy  = sampleTrack(p, [[0,1],[0.18,0.91],[0.45,1.07],[0.66,0.90],[0.82,1.02],[1,1]]);
+      target.ax   = target.bx;
+      target.ay   = target.by;
+      target.aRot = sampleTrack(p, [[0,0],[0.18,16],[0.45,-56],[0.66,44],[0.8,20],[1,0]]);
+    } else if (id === 'charge') {
+      // 馬步沉肩微震聚氣 -> 內力爆發舒展 -> 吐氣回穩
+      var shake = (p > 0.15 && p < 0.56) ? Math.sin(nowSec * 52) * 2.2 : 0;
+      target.bx   = shake;
+      target.by   = sampleTrack(p, [[0,0],[0.2,7],[0.52,9],[0.66,-8],[0.84,-2],[1,0]]);
+      target.bRot = sampleTrack(p, [[0,0],[0.2,-2],[0.52,2],[0.66,-3],[1,0]]);
+      target.bSx  = sampleTrack(p, [[0,1],[0.25,1.05],[0.52,1.06],[0.66,0.96],[1,1]]);
+      target.bSy  = sampleTrack(p, [[0,1],[0.25,0.94],[0.52,0.93],[0.66,1.05],[1,1]]);
+      target.ax   = target.bx;
+      target.ay   = target.by;
+      target.aRot = sampleTrack(p, [[0,0],[0.22,-20],[0.52,-24],[0.66,24],[0.84,6],[1,0]]);
+      target.glow = sampleTrack(p, [[0,0],[0.2,0.45],[0.54,0.85],[0.68,1],[1,0]]);
+    }
+
+    return target;
+  }
+
+  function tick(now) {
+    var dt = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+
+    if (activeMove) {
+      moveElapsed += dt;
+      if (moveElapsed >= activeMove.duration) {
+        // 旋棍 720° 結束時把目前角度正規化回 0°，避免回轉倒帶
+        if (activeMove.id === 'spin') {
+          cur.aRot = cur.aRot % 360;
+        }
+        stage.classList.remove(activeMove.className);
+        activeMove = null;
+        moveElapsed = 0;
+      }
+    }
+
+    var target = computeTargetPose(now / 1000);
+    // 招式進行中用高響應速度，待機／收尾用柔順阻尼，達成完全無縫銜接
+    var smooth = activeMove ? (1 - Math.exp(-22 * dt)) : (1 - Math.exp(-7.5 * dt));
+
+    cur.bx   = lerp(cur.bx, target.bx, smooth);
+    cur.by   = lerp(cur.by, target.by, smooth);
+    cur.bRot = lerp(cur.bRot, target.bRot, smooth);
+    cur.bSx  = lerp(cur.bSx, target.bSx, smooth);
+    cur.bSy  = lerp(cur.bSy, target.bSy, smooth);
+    cur.ax   = lerp(cur.ax, target.ax, smooth);
+    cur.ay   = lerp(cur.ay, target.ay, smooth);
+    cur.aRot = target.spinMode ? lerp(cur.aRot, target.aRot, 1 - Math.exp(-26 * dt)) : lerp(cur.aRot, target.aRot, smooth);
+    cur.glow = lerp(cur.glow, target.glow, smooth);
+
+    if (bodyEl) {
+      bodyEl.style.transform =
+        'translate3d(' + cur.bx.toFixed(2) + 'px,' + cur.by.toFixed(2) + 'px,0) ' +
+        'rotate(' + cur.bRot.toFixed(2) + 'deg) ' +
+        'scale(' + cur.bSx.toFixed(4) + ',' + cur.bSy.toFixed(4) + ')';
+      bodyEl.style.filter = cur.glow > 0.02
+        ? 'drop-shadow(0 0 ' + (cur.glow * 18).toFixed(1) + 'px rgba(200,62,55,' + (cur.glow * 0.65).toFixed(2) + '))'
+        : '';
+    }
+    if (armEl) {
+      armEl.style.transformOrigin = (activeMove && activeMove.id === 'spin') ? '42.5% 50.5%' : '41.5% 51.0%';
+      armEl.style.transform =
+        'translate3d(' + cur.ax.toFixed(2) + 'px,' + cur.ay.toFixed(2) + 'px,0) ' +
+        'rotate(' + cur.aRot.toFixed(2) + 'deg)';
+      armEl.style.filter = cur.glow > 0.02
+        ? 'drop-shadow(0 0 ' + (cur.glow * 16).toFixed(1) + 'px rgba(217,155,67,' + (cur.glow * 0.75).toFixed(2) + '))'
+        : '';
+    }
+
+    requestAnimationFrame(tick);
+  }
+
   function playMoveByIndex(index, customBubble) {
     var move = MOVES[index];
     if (!move) return;
     currentIndex = index;
 
-    clearTimeout(idleTimer);
-    stage.classList.remove('is-idle');
+    // 若前一個動作是旋棍被中途打斷，先正規化角度避免倒轉
+    if (activeMove && activeMove.id === 'spin') {
+      cur.aRot = ((cur.aRot % 360) + 360) % 360;
+      if (cur.aRot > 180) cur.aRot -= 360;
+    }
+
     ALL_MOVE_CLASSES.forEach(function (cls) { stage.classList.remove(cls); });
     if (badgeEl) badgeEl.classList.remove('is-pop');
-
-    // 強制 reflow 讓同一招連點時也能從頭重播
     void stage.offsetWidth;
 
+    activeMove = move;
+    moveElapsed = 0;
     stage.classList.add(move.className);
     setActiveButton(move.id);
 
@@ -383,15 +546,9 @@ if (restartBtn) {
       badgeEl.textContent = move.badge;
       badgeEl.classList.add('is-pop');
     }
-
     if (customBubble !== false) {
       showBubble(typeof customBubble === 'string' ? customBubble : move.bubble);
     }
-
-    idleTimer = setTimeout(function () {
-      stage.classList.remove(move.className);
-      stage.classList.add('is-idle');
-    }, move.duration);
   }
 
   function playMoveById(moveId) {
@@ -403,7 +560,6 @@ if (restartBtn) {
     }
   }
 
-  // 點擊底部招式按鈕：直接施展指定招式
   moveBtns.forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -412,7 +568,6 @@ if (restartBtn) {
     });
   });
 
-  // 點擊人物舞台：依序施展下一招
   stage.addEventListener('click', function (e) {
     if (e.target.closest('.float-pill') || e.target.closest('.move-dock')) return;
     clearIntroTimers();
@@ -420,11 +575,27 @@ if (restartBtn) {
     playMoveByIndex(nextIndex);
   });
 
-  // 開場三連招示範（劈 -> 旋 -> 氣），結束後進入待機並顯示歡迎台詞
+  // 滑鼠微視差追蹤（離開舞台時緩緩回正）
+  document.addEventListener('mousemove', function (e) {
+    var rect = stage.getBoundingClientRect();
+    if (e.clientY > rect.bottom + 140) {
+      mouseTiltX = 0;
+      mouseTiltY = 0;
+      return;
+    }
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    mouseTiltX = Math.max(-1, Math.min(1, (e.clientX - cx) / 360));
+    mouseTiltY = Math.max(-1, Math.min(1, (e.clientY - cy) / 300));
+  });
+
+  requestAnimationFrame(tick);
+
+  // 開場三連招示範（劈 -> 旋 -> 氣），結束後無縫銜接待機呼吸並顯示歡迎台詞
   introTimers.push(setTimeout(function () { playMoveByIndex(0, false); }, 250));
-  introTimers.push(setTimeout(function () { playMoveByIndex(1, false); }, 1280));
-  introTimers.push(setTimeout(function () { playMoveByIndex(3, false); }, 2450));
+  introTimers.push(setTimeout(function () { playMoveByIndex(1, false); }, 1220));
+  introTimers.push(setTimeout(function () { playMoveByIndex(3, false); }, 2420));
   introTimers.push(setTimeout(function () {
     showBubble('今日內力已滿，點掌櫃或下方招式拆招！');
-  }, 3700));
+  }, 3680));
 })();

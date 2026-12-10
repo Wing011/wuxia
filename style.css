@@ -174,39 +174,13 @@ a{color:inherit; text-decoration:none;}
   transform:scale(0.35);
 }
 
-/* ===== 五大招式狀態 Class ===== */
-/* 1. 劈：打狗棒・力劈華山（前傾蓄力 -> 猛力下劈） */
-.master-stage.move-slash .master-body{
-  animation: bodySlash 0.95s ease-in-out 1 forwards;
-}
-.master-stage.move-slash .master-arm{
-  transform-origin: 41.5% 51.0%;
-  animation: armSlash 0.95s cubic-bezier(.36,.07,.19,.97) 1 forwards;
-}
+/* ===== 五大→四大招式特效觸發 Class（身體與手臂改由 60fps 物理引擎平滑驅動，避免切換斷層） ===== */
 .master-stage.move-slash .vfx-slash-arc{
-  animation: vfxSlash 0.95s ease-out 1 forwards;
-}
-
-/* 2. 旋：撥狗朝天・迴旋舞棍（壓低重心 -> 360° 旋棍） */
-.master-stage.move-spin .master-body{
-  animation: bodySpin 1.1s ease-in-out 1 forwards;
-}
-.master-stage.move-spin .master-arm{
-  transform-origin: 43% 50%;
-  animation: armSpin 1.1s cubic-bezier(.45,.05,.55,.95) 1 forwards;
+  animation: vfxSlash 0.92s ease-out 1 forwards;
 }
 .master-stage.move-spin .vfx-spin-ring{
   transform-origin: 50% 50%;
-  animation: vfxSpin 1.1s linear 1 forwards;
-}
-
-/* 4. 躍：飛龍在天・躍空重擊（騰空蓄勢 -> 落地震波） */
-.master-stage.move-jump .master-body{
-  animation: bodyJump 1.15s cubic-bezier(.25,.46,.45,.94) 1 forwards;
-}
-.master-stage.move-jump .master-arm{
-  transform-origin: 41.5% 51.0%;
-  animation: armJump 1.15s cubic-bezier(.25,.46,.45,.94) 1 forwards;
+  animation: vfxSpin 1.15s linear 1 forwards;
 }
 .master-stage.move-jump .vfx-ground-wave{
   animation: vfxGroundWave 1.15s ease-out 1 forwards;
@@ -214,20 +188,11 @@ a{color:inherit; text-decoration:none;}
 .master-stage.move-jump .vfx-slash-arc{
   animation: vfxJumpSlash 1.15s ease-out 1 forwards;
 }
-
-/* 5. 氣：乾坤大挪移・聚氣發功（馬步震動 -> 內力爆發） */
-.master-stage.move-charge .master-body{
-  animation: bodyCharge 1.2s ease-in-out 1 forwards;
-}
-.master-stage.move-charge .master-arm{
-  transform-origin: 41.5% 51.0%;
-  animation: armCharge 1.2s ease-in-out 1 forwards;
-}
 .master-stage.move-charge .vfx-qi-aura{
-  animation: vfxQiAura 1.2s ease-out 1 forwards;
+  animation: vfxQiAura 1.25s ease-out 1 forwards;
 }
 .master-stage.move-charge .vfx-qi-ring{
-  animation: vfxQiRing 1.2s ease-out 1 forwards;
+  animation: vfxQiRing 1.25s ease-out 1 forwards;
 }
 
 /* 右上角印章式招式牌 */
