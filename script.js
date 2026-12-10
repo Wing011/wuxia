@@ -1,7 +1,7 @@
-// ===== 工具：取得「今天」的穩定索引（本地時區的日曆日）=====
+// ===== 工具：取得「今天」的連續日曆日索引（本地時區，跨月／閏年皆嚴格連續 +1）=====
 function getDayIndex() {
   var d = new Date();
-  return d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate();
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 }
 var DAY_INDEX = getDayIndex();
 
@@ -67,7 +67,7 @@ if (defaultBtn) applyFilter(defaultBtn.getAttribute('data-filter'));
   });
 })();
 
-// ===== 角色測驗：題庫（每天依日期切換其中一套，每套都涵蓋 15 位角色各 3 次）=====
+// ===== 角色測驗：題庫（共 6 套 54 題，每個題槽對應固定 5 位角色，確保每日抽出的 9 題涵蓋 15 位角色各 3 次）=====
 var QUESTION_SETS = [
   [
     { q: "朋友或夥伴遇到難關求助你，你會：", options: [{char:"chenjialuo", text:"顧全大局，先想辦法找出各方都能接受的方案"}, {char:"hufei", text:"二話不說，先站出來幫忙再說"}, {char:"diyun", text:"默默把答應的事做到底，再委屈也不喊一聲"}, {char:"qiaofeng", text:"扛下來，該出面就出面，絕不閃躲"}, {char:"duanyu", text:"好言相勸，盡量不讓任何一方受傷"}] },
@@ -101,10 +101,108 @@ var QUESTION_SETS = [
     { q: "如果能擁有一種特質，你會選：", options: [{char:"chenjialuo", text:"洞察全局的智慧"}, {char:"weixiaobao", text:"左右逢源的好人緣"}, {char:"zhangwuji", text:"讓人安心依靠的包容力"}, {char:"aqing", text:"把一件事做到極致的專注力"}, {char:"duanyu", text:"不顧一切去愛的勇氣"}] },
     { q: "遇到瓶頸、進度卡住時，你會：", options: [{char:"hufei", text:"硬著頭皮衝過去再說"}, {char:"lingfuchong", text:"先放一邊，休息夠了再回來"}, {char:"shipotian", text:"照原本的步調，慢慢磨"}, {char:"xuzhu", text:"換個方式試試，說不定會有轉機"}, {char:"diyun", text:"咬牙苦撐，直到真正突破為止"}] },
     { q: "你認為最珍貴的特質是：", options: [{char:"qiaofeng", text:"講義氣，說到做到"}, {char:"guojing", text:"踏實，不投機取巧"}, {char:"liwenxiu", text:"深情，始終如一"}, {char:"yangguo", text:"真性情，活得坦蕩"}, {char:"yuanchengzhi", text:"正直，不忘初衷"}] }
+  ],
+  [
+    { q: "公司群組突然傳出緊急狀況，你的第一動作是：", options: [{char:"chenjialuo", text:"先釐清影響範圍與利害關係，再統一對外說法"}, {char:"hufei", text:"立刻跳出來接手處理，先把火撲滅再說"}, {char:"diyun", text:"安靜把沒人想接的善後工作默默做完"}, {char:"qiaofeng", text:"直接扛下指揮責任，讓大家別慌"}, {char:"duanyu", text:"先安撫群組裡緊張的同事，避免大家互相指責"}] },
+    { q: "參加一場幾乎沒熟人的聚會，你會：", options: [{char:"xuzhu", text:"找個角落吃東西，順其自然看誰來搭話"}, {char:"guojing", text:"禮貌跟每個人點頭打招呼，老實坐著聽大家聊"}, {char:"liwenxiu", text:"靜靜待在邊緣觀察，心裡想著什麼時候能離開"}, {char:"weixiaobao", text:"十分鐘內就跟全場混熟，連主辦人都變好朋友"}, {char:"lingfuchong", text:"拿杯飲料隨意走走，聊得來就多聊，聊不來就算了"}] },
+    { q: "臨時被通知明天就要上台簡報，你會：", options: [{char:"yangguo", text:"照自己最有感覺的角度直接講，不照公版套路"}, {char:"shipotian", text:"把重點老老實實整理好，照自己理解的說出來"}, {char:"zhangwuji", text:"先問問大家希望看到什麼內容，盡量滿足各方"}, {char:"yuanchengzhi", text:"冷靜列出大綱與備案，確保流程萬無一失"}, {char:"aqing", text:"挑出最核心的一個亮點磨到極致，其他精簡帶過"}] },
+    { q: "你在社群上看到有人陰陽怪氣影射你，你會：", options: [{char:"chenjialuo", text:"先截圖留存、觀察風向，不輕易在公開場合失態"}, {char:"xuzhu", text:"心想算了，滑過去當沒看到比較省心"}, {char:"yangguo", text:"直接正面回嗆或封鎖，絕不委屈自己吞下去"}, {char:"liwenxiu", text:"什麼都不回，但心裡會默默把這個人疏遠"}, {char:"yuanchengzhi", text:"確認事實後私下理性溝通，不讓小事擴大"}] },
+    { q: "一起規劃出國自由行時，你最常負責：", options: [{char:"hufei", text:"當領隊帶頭衝，遇到迷路或突發狀況立刻搞定"}, {char:"guojing", text:"把交通、票券、時間表一項一項核對到滴水不漏"}, {char:"shipotian", text:"大家排什麼我都配合，幫忙提行李、跑腿最可靠"}, {char:"weixiaobao", text:"找隱藏美食、跟店員殺價、把氣氛炒熱到最高點"}, {char:"aqing", text:"專心研究其中一個必去景點，其他隨大家安排"}] },
+    { q: "好朋友臨時放你鴿子，你心裡的真實反應是：", options: [{char:"diyun", text:"嘴上說沒關係，自己一個人默默把原本的行程走完"}, {char:"qiaofeng", text:"直接問清楚原因，有急事就幫忙，沒事下次要補請"}, {char:"duanyu", text:"擔心對方是不是遇到什麼麻煩，反而先關心他"}, {char:"lingfuchong", text:"正好賺到一個人的自由時間，去喝杯咖啡逛逛"}, {char:"zhangwuji", text:"雖然有點失落，但對方一道歉馬上就心軟原諒"}] },
+    { q: "如果突然多出一筆意外獎金，你最想拿來：", options: [{char:"chenjialuo", text:"做好配置，一部分存起來，一部分投資長遠目標"}, {char:"weixiaobao", text:"先請身邊好友吃頓好的，順便犒賞自己一波"}, {char:"zhangwuji", text:"買禮物送給家人和在乎的人，大家開心最重要"}, {char:"aqing", text:"拿去升級自己最熱愛的那項興趣或專業裝備"}, {char:"duanyu", text:"立刻訂機票，來一場說走就走的浪漫旅行"}] },
+    { q: "工作表現被拿來跟同期比較，你會：", options: [{char:"hufei", text:"激起鬥志，正面迎戰把成績拚上去"}, {char:"lingfuchong", text:"笑笑帶過，每個人走的路不同，沒必要跟著內耗"}, {char:"shipotian", text:"不太懂比較的意義，繼續低頭把手上的事做好"}, {char:"xuzhu", text:"雖然覺得壓力大，但照平常心做反而常常有好運"}, {char:"diyun", text:"把不足的地方記下來，下班默默加倍練習補齊"}] },
+    { q: "如果人生可以重來一次，你最不會後悔的是：", options: [{char:"qiaofeng", text:"每一次為了朋友與道義挺身而出的瞬間"}, {char:"guojing", text:"那些看起來很笨、卻一步步走穩的努力"}, {char:"liwenxiu", text:"曾經全心全意喜歡過一個人的純粹"}, {char:"yangguo", text:"沒有為了迎合別人而改變真實的自己"}, {char:"yuanchengzhi", text:"在誘惑面前依然守住原則的決定"}] }
+  ],
+  [
+    { q: "餐廳點餐時大家意見分歧，你通常會：", options: [{char:"chenjialuo", text:"綜合大家的忌口與預算，提出折衷菜單拍板"}, {char:"hufei", text:"乾脆點兩道招牌大家一起分，別再糾結了"}, {char:"diyun", text:"說自己吃什麼都可以，默默配合最後的決定"}, {char:"qiaofeng", text:"豪爽點完大家愛吃的，不夠再加點不用客氣"}, {char:"duanyu", text:"認真傾聽每個人的偏好，想幫每個人都點到喜歡的"}] },
+    { q: "換到一個全新的工作領域，前三個月你會：", options: [{char:"xuzhu", text:"先跟著前輩做，不懂就問，抱著平常心邊走邊看"}, {char:"guojing", text:"把所有操作手冊跟筆記抄滿，每天下班反覆複習"}, {char:"liwenxiu", text:"安靜觀察辦公室文化，先不急著表現自己"}, {char:"weixiaobao", text:"先搞懂各部門誰說了算，把人脈橋樑搭好"}, {char:"lingfuchong", text:"保持輕鬆心態，用自己的節奏慢慢摸出門道"}] },
+    { q: "主管給了一個模糊的大方向就要你交提案，你會：", options: [{char:"yangguo", text:"直接端出最有個性的版本，讓主管眼前一亮"}, {char:"shipotian", text:"照最直覺合理的方式做出來，再依回饋調整"}, {char:"zhangwuji", text:"多做兩三個不同風格的版本，怕漏掉誰的期待"}, {char:"yuanchengzhi", text:"先回頭確認目標與指標，確認無誤再動工"}, {char:"aqing", text:"挑一個最關鍵的切入點做到極致，不鋪張浪費"}] },
+    { q: "排隊時有人明目張膽插隊，你會：", options: [{char:"chenjialuo", text:"請店員或現場人員依規矩處理，避免無謂衝突"}, {char:"xuzhu", text:"皺個眉頭但想說算了，多等兩分鐘不值得生氣"}, {char:"yangguo", text:"直接開口叫對方排到後面去，絕不慣著這種人"}, {char:"liwenxiu", text:"心裡很不高興，但不太會當場大聲爭執"}, {char:"yuanchengzhi", text:"語氣平穩但堅定地提醒對方隊伍從後面排起"}] },
+    { q: "專案快到死線卻發現有個大漏洞，你會：", options: [{char:"hufei", text:"挽起袖子通宵搶修，說什麼也要在期限前扛下來"}, {char:"guojing", text:"從頭逐行檢查確認根因，確保修好不會再出錯"}, {char:"shipotian", text:"聽從分工把負責的部分老實補齊，不慌不亂"}, {char:"weixiaobao", text:"一邊請團隊救火，一邊去跟窗口溝通爭取緩衝時間"}, {char:"aqing", text:"立刻鎖定最致命的那個點精準修掉，其餘先不動"}] },
+    { q: "深夜接到朋友打來哭訴失戀，你會：", options: [{char:"diyun", text:"不掛電話安靜陪到天亮，就算自己明天要早起"}, {char:"qiaofeng", text:"直接出門找他吃宵夜，拍拍他肩膀說有我在"}, {char:"duanyu", text:"溫柔安慰他、幫他分析對方哪裡不懂得珍惜"}, {char:"lingfuchong", text:"陪他喝兩杯聊點輕鬆的，笑一笑明天又是好漢"}, {char:"zhangwuji", text:"聽得比他還難過，忍不住一路幫他想怎麼挽回或走出"}] },
+    { q: "如果能開一間屬於自己的小店，你會想開：", options: [{char:"chenjialuo", text:"有理念、能凝聚同好交流的質感茶館或書店"}, {char:"weixiaobao", text:"人聲鼎沸、三教九流都愛來串門子的熱鬧酒館"}, {char:"zhangwuji", text:"溫暖療癒、讓熟客像回家一樣放鬆的深夜食堂"}, {char:"aqing", text:"一天只賣一樣招牌、做到無人能敵的職人小店"}, {char:"duanyu", text:"風景絕美、充滿花香與浪漫氣氛的秘密咖啡廳"}] },
+    { q: "嘗試新事物第一次就失敗了，你的反應是：", options: [{char:"hufei", text:"不服輸，立刻再來一次直到成功為止"}, {char:"lingfuchong", text:"哈哈一笑，反正體驗過了，下次換個方式玩"}, {char:"shipotian", text:"沒想太多，覺得本來就該多練幾次，繼續做"}, {char:"xuzhu", text:"覺得自己果然不太行，結果隨手再試一次竟然過了"}, {char:"diyun", text:"把失敗記在心裡，安靜地一次又一次苦練到會"}] },
+    { q: "你最欣賞哪一種人？", options: [{char:"qiaofeng", text:"關鍵時刻絕不掉鏈子、有擔當的人"}, {char:"guojing", text:"言行一致、默默把大事做成的人"}, {char:"liwenxiu", text:"溫柔內斂、把感情看得很重的人"}, {char:"yangguo", text:"不被世俗綁架、活出自我的人"}, {char:"yuanchengzhi", text:"頭腦清楚、守得住底線的人"}] }
+  ],
+  [
+    { q: "看到兩個朋友因為誤會快吵起來了，你會：", options: [{char:"chenjialuo", text:"先各自帶開冷靜，再居中協調把話說開"}, {char:"hufei", text:"直接站到中間喊停，有話當面一次講明白"}, {char:"diyun", text:"在旁邊默默倒茶打圓場，怕誰受傷"}, {char:"qiaofeng", text:"拍桌說一句公道話，誰理虧就直說別傷和氣"}, {char:"duanyu", text:"苦口婆心幫雙方說好話，真心希望他們和好"}] },
+    { q: "連假前一天突然下起大雨打亂計畫，你會：", options: [{char:"xuzhu", text:"那就順勢在家睡到自然醒，也很舒服"}, {char:"guojing", text:"照備案換成室內行程，該做的事還是照常完成"}, {char:"liwenxiu", text:"聽著雨聲泡杯茶看書，享受安靜的獨處時光"}, {char:"weixiaobao", text:"馬上揪附近朋友改約室內桌遊或火鍋局"}, {char:"lingfuchong", text:"撐把傘隨興走進路邊小店，走到哪算哪"}] },
+    { q: "面對一份高薪但你不認同理念的工作邀約，你會：", options: [{char:"yangguo", text:"果斷拒絕，違背自己心意的事給再多錢也不做"}, {char:"shipotian", text:"覺得心裡怪怪的就不去，聽從最單純的直覺"}, {char:"zhangwuji", text:"反覆糾結，擔心拒絕會不會讓推薦人不好做"}, {char:"yuanchengzhi", text:"冷靜評估長期代價與原則，不為短期利益妥協"}, {char:"aqing", text:"只看能不能讓我專心精進本事，不合就直接略過"}] },
+    { q: "發現自己辛苦做的成果被別人拿去邀功，你會：", options: [{char:"chenjialuo", text:"不動聲色補上關鍵紀錄，讓高層自然看見真相"}, {char:"xuzhu", text:"雖然有點無奈，但想著反正能力在自己身上就算了"}, {char:"yangguo", text:"當場把證據亮出來，絕不讓對方佔這個便宜"}, {char:"liwenxiu", text:"不吵不鬧，但從此對這個人徹底關上心門"}, {char:"yuanchengzhi", text:"整理好工作紀錄，冷靜找主管還原事情經過"}] },
+    { q: "如果要組隊參加一場比賽，你最常被推舉去：", options: [{char:"hufei", text:"當先鋒打頭陣，關鍵局由你上場搶分"}, {char:"guojing", text:"守住最穩固的防線，當全隊最安心的後盾"}, {char:"shipotian", text:"負責執行核心任務，交代什麼就能確實做到"}, {char:"weixiaobao", text:"負責情報蒐集、臨場應變跟擾亂對手節奏"}, {char:"aqing", text:"當秘密王牌，專注練好一記必殺技定勝負"}] },
+    { q: "如果一段關係走到盡頭，你的告別方式通常是：", options: [{char:"diyun", text:"安靜退場，把委屈留給自己，不說對方壞話"}, {char:"qiaofeng", text:"乾乾脆脆說清楚，好聚好散絕不拖泥帶水"}, {char:"duanyu", text:"真心祝福對方幸福，即使自己還捨不得"}, {char:"lingfuchong", text:"舉杯敬過去一場相識，轉身灑脫繼續往前走"}, {char:"zhangwuji", text:"雖然知道該放手，卻還是忍不住頻頻回頭掛念"}] },
+    { q: "朋友聚會聊到未來夢想，你脫口而出的是：", options: [{char:"chenjialuo", text:"想做出一番真正能影響很多人的事業"}, {char:"weixiaobao", text:"財富自由、吃喝玩樂、每天過得開心最重要"}, {char:"zhangwuji", text:"希望家人朋友平安健康，大家常聚在一起"}, {char:"aqing", text:"在自己喜歡的領域裡做到頂尖，無愧於心"}, {char:"duanyu", text:"和深愛的人看遍世界風景，活得像首詩"}] },
+    { q: "同時有三件急事壓過來，你會怎麼處理？", options: [{char:"hufei", text:"先挑最難搞的那件硬啃下來，剩下的就輕鬆了"}, {char:"lingfuchong", text:"深呼吸喝口水，別被急事嚇到，一件件慢慢來"}, {char:"shipotian", text:"不管有多急，先把手邊第一件老實做完再做下一件"}, {char:"xuzhu", text:"雖然手忙腳亂，但總能在最後關頭剛好都接上"}, {char:"diyun", text:"不抱怨不喊累，默默加班把三件事全部扛完"}] },
+    { q: "走到人生下半場，你希望別人怎麼評價你？", options: [{char:"qiaofeng", text:"這輩子頂天立地，從沒辜負過身邊人"}, {char:"guojing", text:"一生誠懇踏實，做人做事都讓人敬佩"}, {char:"liwenxiu", text:"心裡有光，始終守著自己最珍視的情感"}, {char:"yangguo", text:"活得轟轟烈烈，從頭到尾都忠於自己"}, {char:"yuanchengzhi", text:"清白正直，走過風雨依然初心不改"}] }
   ]
 ];
 
 var EMPTY_SCORES = { chenjialuo: 0, hufei: 0, diyun: 0, qiaofeng: 0, duanyu: 0, xuzhu: 0, guojing: 0, liwenxiu: 0, weixiaobao: 0, lingfuchong: 0, yangguo: 0, shipotian: 0, zhangwuji: 0, yuanchengzhi: 0, aqing: 0 };
+
+// ===== 工具：依日期種子產生穩定偽亂數（Mulberry32）=====
+function createSeededRandom(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleWithRng(arr, rng) {
+  var copy = arr.slice();
+  for (var i = copy.length - 1; i > 0; i--) {
+    var j = Math.floor(rng() * (i + 1));
+    var tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function getEpochPermutation(epoch, slotIdx, numSets) {
+  var indices = [];
+  for (var i = 0; i < numSets; i++) indices.push(i);
+  var rng = createSeededRandom(epoch * 7919 + slotIdx * 977 + 17);
+  return shuffleWithRng(indices, rng);
+}
+
+function getSlotPickForDay(dayIdx, slotIdx, numSets) {
+  var epoch = Math.floor(dayIdx / numSets);
+  var pos = ((dayIdx % numSets) + numSets) % numSets;
+  var perm = getEpochPermutation(epoch, slotIdx, numSets);
+
+  // 確保跨週期邊界（昨天是上一週期最後一天、今天是新週期第一天）也絕不重複
+  if (numSets > 2) {
+    var prevPerm = getEpochPermutation(epoch - 1, slotIdx, numSets);
+    if (perm[0] === prevPerm[numSets - 1]) {
+      var tmp = perm[0];
+      perm[0] = perm[1];
+      perm[1] = tmp;
+    }
+  }
+  return perm[pos];
+}
+
+// ===== 產生「今日限定」9 題：每個題槽跨題組輪洗抽題（保證相鄰兩天 0 題重複）＋ 題序與選項洗牌 =====
+function buildDailyQuestions(dayIdx) {
+  var numSets = QUESTION_SETS.length;
+  var numSlots = QUESTION_SETS[0].length;
+  var dailyRng = createSeededRandom(dayIdx * 4099 + 73);
+  var picked = [];
+
+  for (var slot = 0; slot < numSlots; slot++) {
+    var setIdx = getSlotPickForDay(dayIdx, slot, numSets);
+    var src = QUESTION_SETS[setIdx][slot];
+    picked.push({
+      q: src.q,
+      options: shuffleWithRng(src.options, dailyRng)
+    });
+  }
+
+  return shuffleWithRng(picked, dailyRng);
+}
 
 var quizQuestionsEl = document.getElementById('quizQuestions');
 var progressEl = document.querySelector('[data-progress]');
@@ -113,7 +211,7 @@ var resultEls = document.querySelectorAll('.quiz-result');
 var restartBtn = document.querySelector('.quiz-restart');
 var quizBox = document.querySelector('.quiz-box');
 
-var todaysQuestions = QUESTION_SETS[DAY_INDEX % QUESTION_SETS.length];
+var todaysQuestions = buildDailyQuestions(DAY_INDEX);
 var steps = [];
 var currentStep = 0;
 var scores = Object.assign({}, EMPTY_SCORES);
@@ -160,11 +258,18 @@ function resetQuiz() {
 }
 
 function showResult() {
-  var winner = 'guojing';
+  var keys = Object.keys(scores);
   var best = -1;
-  Object.keys(scores).forEach(function (key) {
-    if (scores[key] > best) { best = scores[key]; winner = key; }
+  var tied = [];
+  keys.forEach(function (key) {
+    if (scores[key] > best) {
+      best = scores[key];
+      tied = [key];
+    } else if (scores[key] === best) {
+      tied.push(key);
+    }
   });
+  var winner = tied.length > 0 ? tied[DAY_INDEX % tied.length] : 'guojing';
 
   steps.forEach(function (s) { s.classList.remove('active'); });
   quizBox.querySelector('.quiz-progress').style.display = 'none';
