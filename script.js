@@ -194,15 +194,132 @@ if (restartBtn) {
 }
 
 
-// ===== 點擊武俠掌櫃重播揮棒招式 =====
-(function setupMasterReplay() {
-  var stage = document.querySelector('.master-stage');
+// ===== 武俠掌櫃多招式互動系統（方案一：CSS 狀態切換＋特效＋台詞連動） =====
+(function setupMasterMoves() {
+  var stage = document.getElementById('masterInteractiveStage');
   if (!stage) return;
-  stage.addEventListener('click', function (e) {
-    if (e.target.closest('.float-pill')) return;
-    var clone = stage.cloneNode(true);
-    stage.parentNode.replaceChild(clone, stage);
-    stage = clone;
-    setupMasterReplay();
+
+  var badgeEl = document.getElementById('moveBadge');
+  var bubbleEl = document.getElementById('masterBubble');
+  var moveBtns = stage.querySelectorAll('.move-btn');
+
+  var MOVES = [
+    {
+      id: 'slash',
+      className: 'move-slash',
+      badge: '力劈華山',
+      bubble: '棒打雙犬！先抓重點，別跟制度硬碰硬。',
+      duration: 980
+    },
+    {
+      id: 'spin',
+      className: 'move-spin',
+      badge: '撥狗朝天',
+      bubble: '以柔克剛！職場太極，化險為夷。',
+      duration: 1120
+    },
+    {
+      id: 'jump',
+      className: 'move-jump',
+      badge: '飛龍在天',
+      bubble: '跳出框框！站高一點，格局自然打開。',
+      duration: 1180
+    },
+    {
+      id: 'charge',
+      className: 'move-charge',
+      badge: '乾坤聚氣',
+      bubble: '內力已滿！穩住心神，不內耗才是真高手。',
+      duration: 1220
+    }
+  ];
+
+  var ALL_MOVE_CLASSES = MOVES.map(function (m) { return m.className; });
+  var currentIndex = -1;
+  var idleTimer = null;
+  var introTimers = [];
+
+  function clearIntroTimers() {
+    introTimers.forEach(function (t) { clearTimeout(t); });
+    introTimers = [];
+  }
+
+  function showBubble(text) {
+    if (!bubbleEl) return;
+    bubbleEl.classList.remove('is-visible');
+    void bubbleEl.offsetWidth;
+    bubbleEl.textContent = text;
+    bubbleEl.classList.add('is-visible');
+  }
+
+  function setActiveButton(moveId) {
+    moveBtns.forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-move') === moveId);
+    });
+  }
+
+  function playMoveByIndex(index, customBubble) {
+    var move = MOVES[index];
+    if (!move) return;
+    currentIndex = index;
+
+    clearTimeout(idleTimer);
+    stage.classList.remove('is-idle');
+    ALL_MOVE_CLASSES.forEach(function (cls) { stage.classList.remove(cls); });
+    if (badgeEl) badgeEl.classList.remove('is-pop');
+
+    // 強制 reflow 讓同一招連點時也能從頭重播
+    void stage.offsetWidth;
+
+    stage.classList.add(move.className);
+    setActiveButton(move.id);
+
+    if (badgeEl) {
+      badgeEl.textContent = move.badge;
+      badgeEl.classList.add('is-pop');
+    }
+
+    if (customBubble !== false) {
+      showBubble(typeof customBubble === 'string' ? customBubble : move.bubble);
+    }
+
+    idleTimer = setTimeout(function () {
+      stage.classList.remove(move.className);
+      stage.classList.add('is-idle');
+    }, move.duration);
+  }
+
+  function playMoveById(moveId) {
+    for (var i = 0; i < MOVES.length; i++) {
+      if (MOVES[i].id === moveId) {
+        playMoveByIndex(i);
+        return;
+      }
+    }
+  }
+
+  // 點擊底部招式按鈕：直接施展指定招式
+  moveBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      clearIntroTimers();
+      playMoveById(btn.getAttribute('data-move'));
+    });
   });
+
+  // 點擊人物舞台：依序施展下一招
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('.float-pill') || e.target.closest('.move-dock')) return;
+    clearIntroTimers();
+    var nextIndex = (currentIndex + 1) % MOVES.length;
+    playMoveByIndex(nextIndex);
+  });
+
+  // 開場三連招示範（劈 -> 旋 -> 氣），結束後進入待機並顯示歡迎台詞
+  introTimers.push(setTimeout(function () { playMoveByIndex(0, false); }, 250));
+  introTimers.push(setTimeout(function () { playMoveByIndex(1, false); }, 1280));
+  introTimers.push(setTimeout(function () { playMoveByIndex(3, false); }, 2450));
+  introTimers.push(setTimeout(function () {
+    showBubble('今日內力已滿，點掌櫃或下方招式拆招！');
+  }, 3700));
 })();
