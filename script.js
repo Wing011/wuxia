@@ -599,3 +599,73 @@ if (restartBtn) {
     showBubble('今日內力已滿，點掌櫃或下方招式拆招！');
   }, 3680));
 })();
+
+// ===== 江湖專欄：由 columns/posts.json 動態載入清單（支援選填 publishDate 預約上架）=====
+(function setupColumnsList() {
+  var listEl = document.getElementById('columnList');
+  if (!listEl) return;
+
+  function getTodayIso() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
+  }
+
+  function renderPosts(posts) {
+    var today = getTodayIso();
+    var visible = posts.filter(function (post) {
+      return !post.publishDate || post.publishDate <= today;
+    });
+
+    listEl.innerHTML = '';
+    if (visible.length === 0) {
+      var empty = document.createElement('p');
+      empty.className = 'column-excerpt';
+      empty.textContent = '目前尚無專欄文章，敬請期待。';
+      listEl.appendChild(empty);
+      return;
+    }
+
+    visible.forEach(function (post) {
+      var article = document.createElement('article');
+      article.className = 'column-item';
+
+      var meta = document.createElement('p');
+      meta.className = 'column-meta';
+      meta.textContent = post.date || '';
+
+      var title = document.createElement('h3');
+      title.className = 'column-title';
+      var titleLink = document.createElement('a');
+      titleLink.href = post.url;
+      titleLink.textContent = post.title;
+      title.appendChild(titleLink);
+
+      var excerpt = document.createElement('p');
+      excerpt.className = 'column-excerpt';
+      excerpt.textContent = post.excerpt || '';
+
+      var more = document.createElement('a');
+      more.className = 'column-link';
+      more.href = post.url;
+      more.textContent = '閱讀全文 →';
+
+      article.appendChild(meta);
+      article.appendChild(title);
+      article.appendChild(excerpt);
+      article.appendChild(more);
+      listEl.appendChild(article);
+    });
+  }
+
+  fetch('columns/posts.json?v=' + DAY_INDEX)
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(renderPosts)
+    .catch(function () {
+      listEl.innerHTML = '<p class="column-excerpt">專欄清單載入失敗，請稍後重新整理。</p>';
+    });
+})();
